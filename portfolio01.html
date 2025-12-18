@@ -1,0 +1,238 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Portfolio - Alexander Scottish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --dark:#333;
+      --muted:#6b6b6b;
+      --accent:#2b74e4;
+      --light:#fff;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Open Sans", sans-serif;
+      background:#222;
+      color:#222;
+      display:flex;
+      justify-content:center;
+      padding:40px 20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--max-width);
+      background:linear-gradient(#444,#3b3b3b);
+      box-shadow:0 6px 30px rgba(0,0,0,.6);
+      border-radius:4px;
+      overflow:hidden;
+    }
+
+    /* NAV / TOP BAR */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 28px;
+      background:rgba(0,0,0,.55);
+      color:#fff;
+      font-family: "Montserrat", sans-serif;
+      letter-spacing:.4px;
+    }
+    .brand{
+      font-weight:700;
+      font-size:18px;
+    }
+    .topnav{
+      display:flex;
+      gap:18px;
+      font-size:13px;
+      opacity:.95;
+    }
+    .topnav a{color:#ddd; text-decoration:none}
+    .topnav a:hover{color:#fff}
+
+    /* HERO */
+    .hero{
+      display:flex;
+      align-items:stretch;
+      min-height:320px;
+      position:relative;
+      padding:48px 28px;
+      gap:40px;
+    }
+    .hero .left{
+      flex:1;
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .hero h1{
+      margin:0 0 12px 0;
+      font-family: "Montserrat", sans-serif;
+      font-size:36px;
+      letter-spacing:1px;
+    }
+    .hero p.lead{
+      margin:0 0 18px 0;
+      color:rgba(255,255,255,.88);
+      max-width:560px;
+      line-height:1.4;
+    }
+    .btn{
+      display:inline-block;
+      background:var(--accent);
+      color:#fff;
+      padding:10px 16px;
+      border-radius:4px;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 2px 8px rgba(43,116,228,.22);
+    }
+
+    /* big image on right as masked portrait */
+    .hero .right{
+      width:360px;
+      max-width:40%;
+      position:relative;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .hero .portrait{
+      width:100%;
+      height:100%;
+      background-image:url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop&s=placeholder');
+      background-position:center right;
+      background-size:cover;
+      transform:translateX(15%);
+      opacity:.95;
+      min-height:240px;
+    }
+    /* subtle overlay to blend */
+    .hero::after{
+      content:'';
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      background:linear-gradient(90deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.65) 100%);
+    }
+
+    /* ABOUT SECTION */
+    #about{
+      background:#fff;
+      padding:36px 28px;
+      display:flex;
+      gap:28px;
+      align-items:center;
+    }
+    #about .photo{
+      width:220px;
+      height:260px;
+      background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&s=placeholder');
+      background-size:cover;
+      background-position:center;
+      border-radius:4px;
+      flex-shrink:0;
+      box-shadow:0 6px 18px rgba(0,0,0,.12);
+    }
+    #about .about-text{
+      flex:1;
+      color:#222;
+    }
+    #about h2{
+      margin:0 0 8px 0;
+      font-family: "Montserrat", sans-serif;
+      font-size:20px;
+      letter-spacing:.6px;
+    }
+    #about p{ color:#555; line-height:1.6; margin:0 0 12px 0; font-size:14px}
+    .download{
+      display:inline-block;
+      margin-top:10px;
+      padding:8px 12px;
+      background:#2b74e4;
+      color:#fff;
+      text-decoration:none;
+      border-radius:4px;
+      font-weight:600;
+    }
+
+    /* responsiveness */
+    @media (max-width:900px){
+      .hero{flex-direction:column; padding:28px;}
+      .hero .right{width:100%; max-width:100%; height:220px}
+      .hero .portrait{transform:none; background-position:center;}
+      #about{flex-direction:column; padding:28px}
+      #about .photo{width:180px;height:220px}
+      body{padding:20px}
+    }
+
+    @media (max-width:480px){
+      .topnav{display:none}
+      .hero h1{font-size:26px}
+      .hero p.lead{font-size:14px}
+      .container{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header class="topbar">
+      <div class="brand">Online Portfolio</div>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#">Home</a>
+        <a href="#">About Me</a>
+        <a href="#">Services</a>
+        <a href="#">Skills</a>
+        <a href="#">Testimonials</a>
+        <a href="#">Experience</a>
+        <a href="#">Works</a>
+        <a href="#">Blog</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="left">
+        <h1 id="hero-title">ALEXANDER SCOTTISH</h1>
+        <p class="lead">Hi, I am a Professional Developer and Aspiring IT professional with a solid foundation in programming and problem-solving skills.</p>
+        <a class="btn" href="#contact">Hire Me</a>
+      </div>
+
+      <div class="right" aria-hidden="true">
+        <div class="portrait" title="Portrait image"></div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="photo" role="img" aria-label="Your photo"></div>
+      <div class="about-text">
+        <h2 id="about-title">ABOUT ME</h2>
+        <p>I am Developer blends expertise with industry know-how to guide your next property development. Software Developers use software development languages and tools to write, test, maintain, and deploy application software. I focus on clean, maintainable code and modern front-end and back-end patterns.</p>
+        <a class="download" href="#" download>DOWNLOAD RESUME</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Optional small script: replace placeholder images quickly -->
+  <script>
+    // If you want to replace images dynamically: call setHeroImage(url) and setAboutImage(url)
+    function setHeroImage(url){
+      document.querySelector('.portrait').style.backgroundImage = 'url("'+url+'")';
+    }
+    function setAboutImage(url){
+      document.querySelector('#about .photo').style.backgroundImage = 'url("'+url+'")';
+    }
+    // Example: setHeroImage('your-hero-photo.jpg'); setAboutImage('your-about-photo.jpg');
+  </script>
+</body>
+</html>
